@@ -1,0 +1,138 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CampusCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Campus<span>Care</span></a>
+        <nav>
+            <span class="user-email" id="adminEmail"></span>
+            <button class="logout-button" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <p class="section-label">ADMINISTRATION PORTAL</p>
+            <h1>Admin Dashboard</h1>
+            <p>Manage student grievances and monitor resolution activities.</p>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Grievances</p>
+                <h2 id="totalGrievances">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Submitted</p>
+                <h2 id="submittedGrievances">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressGrievances">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2 id="resolvedGrievances">0</h2>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="dashboard-card">
+            <div class="card-heading">
+                <h2>Grievance Analytics</h2>
+                <p>Monitor grievance distribution and resolution performance.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Category Statistics</h3>
+                    <div id="categoryStats"><p>Loading...</p></div>
+                </div>
+                <div class="stat-card">
+                    <h3>Priority Statistics</h3>
+                    <div id="priorityStats"><p>Loading...</p></div>
+                </div>
+                <div class="stat-card">
+                    <h3>Status Statistics</h3>
+                    <div id="statusStats"><p>Loading...</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Delayed Grievances -->
+        <section class="dashboard-card">
+            <div class="card-heading">
+                <h2>Delayed Grievances</h2>
+                <p>Complaints pending for more than 7 days.</p>
+            </div>
+            <div id="escalationList" class="grievance-list">
+                <p>Loading delayed grievances...</p>
+            </div>
+        </section>
+
+        <!-- Create Officer -->
+        <section class="dashboard-card">
+            <div class="card-heading">
+                <h2>Create Officer Account</h2>
+                <p>Add an officer who can investigate assigned grievances.</p>
+            </div>
+
+            <form id="officerForm">
+                <label for="officerName">Officer Name</label>
+                <input type="text" id="officerName"
+                       placeholder="Enter officer name" required>
+
+                <label for="officerEmail">Officer Email</label>
+                <input type="email" id="officerEmail"
+                       placeholder="Enter officer email" required>
+
+                <label for="officerPassword">Temporary Password</label>
+                <input type="password" id="officerPassword"
+                       minlength="8" placeholder="Minimum 8 characters" required>
+
+                <button type="submit" class="auth-button">
+                    Create Officer
+                </button>
+                <p id="officerMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- All Grievances -->
+        <section class="dashboard-card">
+            <div class="card-heading">
+                <h2>All Student Grievances</h2>
+                <p>Review complaints and assign them to the appropriate officers.</p>
+            </div>
+            <div id="adminGrievanceList" class="grievance-list">
+                <p>Loading grievances...</p>
+            </div>
+        </section>
+
+        <!-- Officer List -->
+        <section class="dashboard-card">
+            <div class="card-heading">
+                <h2>Registered Officers</h2>
+                <p>View all officer accounts.</p>
+            </div>
+            <div id="officerList" class="grievance-list">
+                <p>Loading officers...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

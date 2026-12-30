@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Campus<span>Care</span></a>
+
+        <nav>
+            <span id="studentEmail" class="user-email"></span>
+            <button class="logout-button" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <div>
+                <p class="section-label">STUDENT PORTAL</p>
+                <h1>Welcome to Your Dashboard</h1>
+                <p>Submit concerns and monitor their progress.</p>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Grievances</p>
+                <h2 id="totalGrievances">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Submitted</p>
+                <h2 id="submittedGrievances">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progressGrievances">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2 id="resolvedGrievances">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Submit Grievance -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <h2>Submit a New Grievance</h2>
+                <p>Describe your concern clearly so the concerned team can investigate it.</p>
+            </div>
+
+            <form id="grievanceForm">
+
+                <label for="subject">Grievance Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    maxlength="200"
+                    placeholder="Enter grievance subject"
+                    required
+                >
+
+                <label for="category">Select Category</label>
+                <select id="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="ACADEMICS">Academics</option>
+                    <option value="INFRASTRUCTURE">Infrastructure</option>
+                    <option value="HOSTEL">Hostel</option>
+                    <option value="TRANSPORT">Transport</option>
+                    <option value="HARASSMENT">Harassment</option>
+                    <option value="EXAMINATION">Examination</option>
+                    <option value="OTHER">Other</option>
+                </select>
+
+                <label for="description">Grievance Description</label>
+                <textarea
+                    id="description"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Explain your concern in detail..."
+                    required
+                ></textarea>
+                <label for="evidenceFile">Attach Supporting Evidence (Optional)</label>
+<input
+    type="file"
+    id="evidenceFile"
+    accept=".pdf,.png,.jpg,.jpeg"
+>
+
+                <button type="submit" class="auth-button">
+                    Submit Grievance
+                </button>
+
+                <p id="grievanceMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Grievance History -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <h2>My Grievances</h2>
+                <p>Track the status of your submitted complaints.</p>
+            </div>
+
+            <div id="grievanceList" class="grievance-list">
+                <p>Loading your grievances...</p>
+            </div>
+
+        </section>
+
+    </main>
+    <script src="js/config.js"></script>
+
+    <script src="js/student.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Java / Maven
+target/
+*.class
+*.jar
+
+# Secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Evidence and uploads
+uploads/
+evidence/
+
+# Frontend dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

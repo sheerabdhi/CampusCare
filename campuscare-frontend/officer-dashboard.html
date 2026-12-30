@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard | CampusCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Campus<span>Care</span></a>
+
+        <nav>
+            <span class="user-email" id="officerEmail"></span>
+            <button class="logout-button" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <p class="section-label">OFFICER PORTAL</p>
+            <h1>Officer Dashboard</h1>
+            <p>Review assigned grievances and manage their resolution.</p>
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Assigned Grievances</p>
+                <h2 id="totalAssigned">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Submitted</p>
+                <h2 id="officerSubmitted">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="officerProgress">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2 id="officerResolved">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Assigned Grievances -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <h2>My Assigned Grievances</h2>
+                <p>Review and update the grievances assigned to you.</p>
+            </div>
+
+            <div id="officerGrievanceList" class="grievance-list">
+                <p>Loading assigned grievances...</p>
+            </div>
+
+        </section>
+
+    </main>
+    <script src="js/config.js"></script>
+
+    <script src="js/officer.js"></script>
+
+</body>
+</html>
